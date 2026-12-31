@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ♡</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    color: #fff0c4;
+    background: #0b1e3a;
+    overflow-x: hidden;
+}
+
+/* STARS */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: #ffe8a3;
+    text-shadow: 0 0 12px #ffdf83;
+    animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* VIDEO INTRO */
+
+.intro {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 20% 20%, #315b83, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, #b49a60, transparent 45%),
+        #091a35;
+}
+
+.intro video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+}
+
+/* CONTINUE BUTTON */
+
+.continue-btn {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 14px 40px;
+
+    border: 1px solid #ffe9ad;
+    border-radius: 40px;
+
+    background: #f5df9f;
+    color: #102541;
+
+    font-family: inherit;
+    font-size: 19px;
+
+    cursor: pointer;
+    z-index: 6;
+    transition: 0.3s;
+}
+
+.continue-btn:hover {
+    background: #fff5d9;
+    box-shadow: 0 0 25px #f5df9f;
+}
+
+/* LETTER SCREEN */
+
+.next-screen {
+    display: none;
+    min-height: 100vh;
+    padding: 100px 20px;
+
+    background:
+        radial-gradient(ellipse at 15% 15%, #315b83, transparent 45%),
+        radial-gradient(ellipse at 85% 85%, #b49a60, transparent 45%),
+        linear-gradient(135deg, #091a35, #244568);
+
+    text-align: center;
+    animation: appear 1.5s ease;
+}
+
+.next-screen h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 8vw, 75px);
+    font-weight: 400;
+    color: #ffe6a6;
+    margin-bottom: 40px;
+}
+
+.letter-box {
+    max-width: 750px;
+    width: 100%;
+    margin: auto;
+    padding: 45px;
+
+    background: rgba(255, 245, 220, 0.08);
+    border: 1px solid rgba(255, 225, 160, 0.5);
+    border-radius: 12px;
+
+    text-align: left;
+}
+
+.letter-box p {
+    font-size: 21px;
+    line-height: 2;
+    color: #fff2d8;
+    white-space: pre-wrap;
+}
+
+.letter-ending {
+    text-align: right;
+    font-family: 'Great Vibes', cursive;
+    color: #ffe6a6;
+    font-size: 35px;
+    margin-top: 35px;
+}
+
+/* MEMORIES */
+
+.memories {
+    padding: 100px 20px;
+    text-align: center;
+
+    background:
+        radial-gradient(ellipse at 80% 20%, #b49a60, transparent 40%),
+        linear-gradient(135deg, #102a49, #1d4263, #0a1c34);
+}
+
+.memories h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #ffe6a6;
+}
+
+.memories > p {
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+.photo-grid {
+    max-width: 850px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.photo-card {
+    background: #f5e7c6;
+    padding: 12px;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-card p {
+    color: #1b3450;
+    padding: 12px;
+    font-size: 19px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px;
+    text-align: center;
+    background: #07172b;
+    color: #f8dfa0;
+    font-size: 20px;
+}
+
+footer span {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    margin-top: 12px;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .letter-box {
+        padding: 25px;
+    }
+
+    .letter-box p {
+        font-size: 19px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- STARRY SKY -->
+<div class="stars" id="stars"></div>
+
+<!-- VIDEO INTRO -->
+<section class="intro" id="intro">
+
+    <video autoplay muted loop playsinline>
+        <source src="assets/intro.mp4" type="video/mp4">
+    </video>
+
+    <button class="continue-btn" onclick="nextScreen()">
+        Continue →
+    </button>
+
+</section>
+
+<!-- LOVE LETTER -->
+<section class="next-screen" id="next">
+
+    <h1>To my favourite person...</h1>
+
+    <div class="letter-box">
+
+        <p>My love,
+
+What a crazy year it was although we fought very much
+but i would never forget how u holded me when things got difficult
+the games and late night senseless convo we had and how after 
+every fight none of us could leave each other
+i am very thankful to have a partner like u 
+its just the calander and month changing but we will always stay with each other 🤞🏻
+and lets start this year with a dua to fight less and never get apart 
+specially in hardships
+𝓘 𝓵𝓸𝓿𝓮 𝔂𝓸𝓾 ! 
+
+</p>
+
+        <div class="letter-ending">
+            Always yours ♡
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MEMORIES -->
+<section class="memories">
+
+    <h2>Our little universe ♡</h2>
+
+    <p>A few moments I never want to forget.</p>
+
+    <div class="photo-grid">
+        <!-- Photographs will go here later -->
+    </div>
+
+</section>
+
+<footer>
+    Made with love, just for you.
+    <span>Happy New Year ♡</span>
+</footer>
+
+<script>
+
+// CREATE FLOATING STARS
+
+const starContainer = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    star.textContent = Math.random() > 0.7 ? "✧" : "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.fontSize = (Math.random() * 12 + 5) + "px";
+
+    star.style.animationDelay = Math.random() * 4 + "s";
+
+    starContainer.appendChild(star);
+}
+
+// CONTINUE BUTTON
+
+function nextScreen() {
+
+    const video = document.querySelector(".intro video");
+
+    video.pause();
+
+    document.getElementById("intro").style.display = "none";
+
+    document.getElementById("next").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+</script>
+
+</body>
+</html>
